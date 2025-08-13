@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Text Animation</title>
+  </head>
+  <body>
+    <main>
+      <h1 id="text1"></h1>
+      <h1 id="text2"></h1>
+    </main>
+    <script>
+      const textP1 = document.querySelector("#text1");
+      const textP2 = document.querySelector("#text2");
+      class ChaoticCaser {
+        constructor({ word, element, speed = 150 }) {
+          this.word = word;
+          this.element = element;
+          this.wordArray = [...word];
+          this.speed = speed;
+          this.index = ChaoticCaser.selectRandomIndex(this.wordArray.length);
+          this.intervalId;
+        }
+        static selectRandomIndex(length) {
+          return Math.floor(Math.random() * length);
+        }
+        init() {
+          // set the text
+          this.element.textContent = this.word;
+
+          this.intervalId = setInterval(() => {
+            this.setText();
+            this.index = ChaoticCaser.selectRandomIndex(this.wordArray.length);
+          }, this.speed);
+
+          return this;
+        }
+        changeCase(letter, index, arr) {
+          if (letter.toUpperCase() == letter) {
+            arr[index] = arr[index].toLowerCase();
+          } else {
+            arr[index] = arr[index].toUpperCase();
+          }
+          this.element.textContent += arr[index];
+
+          return this;
+        }
+        setText() {
+          this.element.textContent = "";
+
+          for (let i = 0; i < this.wordArray.length; i++) {
+            const letter = this.wordArray[i];
+
+            if (i === this.index) {
+              this.changeCase(letter, i, this.wordArray);
+            } else {
+              this.element.textContent += letter;
+            }
+          }
+          return this;
+        }
+        stopInterval() {
+          if (this.intervalId) {
+            clearInterval(this.intervalId);
+          }
+          return this;
+        }
+      }
+
+      new ChaoticCaser({ word: "exploit", element: textP1 }).init();
+      new ChaoticCaser({ word: "hellofriend", element: textP2 }).init();
+    </script>
+  </body>
+</html>
